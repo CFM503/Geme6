@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>万物皆可砸 · 写实写真解压工坊（独立微信小游戏版）</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="workspace-layout">
+    <!-- Left Standalone Product Console -->
+    <aside class="dev-panel">
+      <div class="dev-badge">🔥 Game6 独立工程 · 写实写真物理破坏解压</div>
+      <h1 class="dev-title">万物皆可砸 · PhotoSmash</h1>
+      <p class="dev-desc">
+        100% 独立仓库与独立微信小游戏包（~153 KB 超轻包体，零外部引擎依赖），主打<strong>「传图旋转框选 + 9 大写实物理武器 + 自由发泄/节拍双模式 + 前后对比战报海报裂变」</strong>。
+      </p>
+
+      <div class="meta-box">
+        projectDir: "D:\\SOFT\\ai\\github\\Game6"<br />
+        wechatAppId: "wx_replace_with_photo_smash_appid"<br />
+        wechatBuild: "npm run build:wx -> dist/wx/photo_smash/"<br />
+        weapons: 9把（平底锅/人字拖免费 + 7把金币/激励视频解锁）<br />
+        presets: 8大高共鸣生活压力靶子 + 本机上传旋转框选<br />
+        compliance: 🔒 100%本机Canvas内存处理，绝不联网上传
+      </div>
+
+      <div class="controls-card">
+        <h3>🕹️ 玩法操作说明</h3>
+        <ul>
+          <li><strong>🔥 自由狂砸发泄模式</strong>：指哪砸哪、狂点/滑动连砸！底部武器栏<strong>局内随时无缝切换</strong>，支持液氮冰冻→重锤碎裂→炸弹爆破组合连击！</li>
+          <li><strong>⏱️ 30 秒极速发泄</strong>：开启倒计时挑战 30 秒极速连砸，结算赚取高额解压币解锁神器！</li>
+          <li><strong>🎵 节拍狂砸模式</strong>：跟着电子鼓点与全部 13 种手势踩拍砸碎照片，完美连击赚双倍币！</li>
+          <li><strong>🖼️ 裂变对比战报</strong>：任何时候点击「拍战报」，一键合成 540×760 打击前后对比海报保存或微信转发！</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right 9:16 Authentic WeChat Phone Frame -->
+    <main class="phone-stage">
+      <div class="phone-frame">
+        <header class="wx-topbar">
+          <button class="wx-back-btn hidden" id="backHomeBtn">◀ 返回</button>
+          <div class="wx-title">万物皆可砸</div>
+          <div class="wx-capsule">
+            <button class="wx-cap-btn" id="muteBtn" title="开关声音">🔊</button>
+            <span class="wx-cap-divider"></span>
+            <button class="wx-cap-btn" id="shareTopBtn" title="分享好友">⊙</button>
+          </div>
+        </header>
+
+        <!-- STANDALONE DARK-INDUSTRIAL HOME SCREEN -->
+        <section class="smash-home" id="smashHome">
+          <div class="home-top-stats">
+            <span class="stat-chip" id="coinText">🪙 200</span>
+            <span class="stat-chip" id="bestHitsText">💥 累计砸击 0</span>
+            <button class="stat-chip armory-chip" id="openArmoryBtn">🧰 武器库 (2/9)</button>
+          </div>
+
+          <div class="home-scroll">
+            <!-- Photo Upload + Drag/Zoom/Rotate Cropper -->
+            <div class="panel-card">
+              <div class="card-head">
+                <strong>📸 选择靶子 / 上传任意照片</strong>
+                <span class="privacy-tag">🔒 仅本机处理不上传</span>
+              </div>
+
+              <div class="upload-row">
+                <label class="btn-upload" for="photoFileInput">📤 上传本地照片（宠物/房子/烦恼图）</label>
+                <input type="file" id="photoFileInput" accept="image/*" hidden />
+                <button class="btn-mini hidden" id="resetPhotoBtn">用内置靶</button>
+              </div>
+
+              <!-- 8 High-Resonance Built-In Realistic Stress Targets -->
+              <div class="preset-grid" id="presetGrid"></div>
+
+              <!-- Interactive Crop Viewfinder -->
+              <div class="crop-box">
+                <canvas id="cropCanvas" width="290" height="172"></canvas>
+                <div class="crop-tools">
+                  <label class="slider-lbl">
+                    <span>框大小</span>
+                    <input type="range" id="cropSizeSlider" min="18" max="48" value="38" />
+                  </label>
+                  <button class="tool-btn" id="rotLeftBtn" title="左转90°">↺</button>
+                  <button class="tool-btn" id="rotRightBtn" title="右转90°">↻ 旋转</button>
+                  <button class="tool-btn" id="shapeToggleBtn">⭕ 圆形</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Weapon Strip -->
+            <div class="panel-card">
+              <div class="card-head">
+                <strong>⚔️ 当前出战武器（点选试听写实音效）</strong>
+                <button class="link-btn" id="openArmoryLink">解锁全部9把 ▶</button>
+              </div>
+              <div class="weapon-strip" id="homeWeaponStrip"></div>
+            </div>
+
+            <!-- Dual Mode Launch Dock -->
+            <div class="panel-card mode-card">
+              <div class="mode-row">
+                <button class="btn-launch-free" id="startFreeBtn">
+                  <span>🔥 自由狂砸发泄</span>
+                  <small>零扣血 · 指哪砸哪 · 随时换武器</small>
+                </button>
+                <button class="btn-launch-rush" id="startRush30Btn">
+                  <span>⏱️ 30秒极速砸</span>
+                  <small>限时狂砸赚币</small>
+                </button>
+              </div>
+
+              <div class="beat-launch-row">
+                <select id="beatModeSelect" class="beat-select" title="选择节拍手势模式"></select>
+                <button class="btn-launch-beat" id="startBeatBtn">🎵 节拍狂飙开砸 ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wx-banner-sim">
+            <span>📢 微信 Banner 广告位（实战砸击时自动隐藏，零遮挡）</span>
+          </div>
+        </section>
+
+        <!-- FREE-SMASH SANDBOX PLAY SCREEN -->
+        <section class="free-play-screen hidden" id="freePlayScreen">
+          <canvas id="freeCanvas"></canvas>
+
+          <!-- Floating Action Strip above weapon dock -->
+          <div class="free-action-bar">
+            <button class="free-act-btn" id="freeRestoreBtn">🔄 还原再砸</button>
+            <button class="free-act-btn highlight" id="freePosterBtn">🖼️ 拍对比战报</button>
+            <button class="free-act-btn" id="freeArmoryBtn">🧰 武器库</button>
+          </div>
+
+          <!-- Live In-Battle 9-Weapon Quick-Swap Dock -->
+          <div class="live-weapon-dock" id="liveWeaponDock"></div>
+        </section>
+
+        <!-- BEAT-SMASH RHYTHM PLAY SCREEN -->
+        <section class="beat-play-screen hidden" id="beatPlayScreen">
+          <canvas id="beatCanvas"></canvas>
+        </section>
+
+        <!-- MODAL: 9-WEAPON ARMORY (COIN + IAA REWARDED VIDEO UNLOCK) -->
+        <div class="modal-overlay hidden" id="armoryModal">
+          <div class="modal-card dark-modal">
+            <div class="modal-head">
+              <h3>🧰 写实物理武器军火库</h3>
+              <button class="close-btn" id="closeArmoryBtn">✕</button>
+            </div>
+            <p class="modal-sub-gold" id="armoryBalanceText">当前拥有：🪙 200 解压币（点选已解锁武器实时试听！）</p>
+            <div class="armory-list" id="armoryList"></div>
+          </div>
+        </div>
+
+        <!-- MODAL: 30S RUSH / BEAT CLEAR RESULT -->
+        <div class="modal-overlay hidden" id="resultModal">
+          <div class="modal-card dark-modal center-modal">
+            <div class="res-emoji" id="resEmoji">💥</div>
+            <h3 class="res-title" id="resTitle">极度解压完成！</h3>
+            <p class="res-sub" id="resSub">30 秒狂砸 68 下 · 破损 100%！</p>
+            <div class="res-grid">
+              <div><span>砸击次数</span><strong id="resHits">0</strong></div>
+              <div><span>破损程度</span><strong id="resDmg">100%</strong></div>
+              <div><span>获得解压币</span><strong id="resCoins">+120</strong></div>
+            </div>
+            <div class="modal-btns">
+              <button class="btn-gold" id="resPosterBtn">🖼️ 生成毁坏前后对比海报（保存/转发）</button>
+              <button class="btn-green" id="resDoubleBtn">🎬 看激励视频解压币翻倍</button>
+              <button class="btn-dark" id="resAgainBtn">🔄 再来一局</button>
+              <button class="btn-ghost" id="resHomeBtn">返回主页换靶子</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL: BEFORE-VS-AFTER VIRAL DESTRUCTION POSTER -->
+        <div class="modal-overlay hidden" id="posterModal">
+          <div class="modal-card dark-modal poster-modal">
+            <div class="modal-head">
+              <h3>🖼️ 写实解压前后对比战报</h3>
+              <button class="close-btn" id="closePosterBtn">✕</button>
+            </div>
+            <div class="poster-wrap">
+              <img id="posterImg" alt="毁坏对比战报" />
+            </div>
+            <div class="poster-btns">
+              <button class="btn-gold" id="downloadPosterBtn">💾 保存高清 PNG</button>
+              <button class="btn-dark" id="sharePosterBtn">📤 转发微信好友</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL: 2S REWARDED VIDEO AD SIMULATOR -->
+        <div class="modal-overlay hidden" id="adModal">
+          <div class="modal-card dark-modal center-modal ad-card">
+            <div class="ad-badge">微信激励视频广告模拟（微信独立包自动调用 wx.createRewardedVideoAd）</div>
+            <div class="res-emoji">🎬</div>
+            <h3 class="res-title" id="adTitle">正在播放激励视频...</h3>
+            <div class="ad-track"><div class="ad-fill" id="adFill"></div></div>
+            <p class="res-sub" id="adCount">还有 2 秒获得奖励</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

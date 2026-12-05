@@ -1,0 +1,11 @@
+{
+  "name": "game6-photo-smash-wechat-minigame",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "万物皆可砸 · 写实写真物理破坏解压微信小游戏（独立产品）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/validate.mjs",
+    "build:wx": "node scripts/build-wx.mjs"
+  }
+}
